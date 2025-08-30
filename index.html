@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake Hack Tool</title>
+  <style>
+    body {
+      background: black;
+      color: #0f0;
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .box {
+      background: rgba(0,0,0,0.8);
+      padding: 20px;
+      border: 1px solid #0f0;
+      box-shadow: 0 0 20px #0f0;
+      border-radius: 8px;
+      text-align: center;
+      width: 350px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      background: black;
+      color: #0f0;
+      border: 1px solid #0f0;
+      text-align: center;
+    }
+    button {
+      padding: 10px;
+      width: 95%;
+      margin-top: 10px;
+      background: #0f0;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 50px;
+    }
+    .blink {
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>WHATSAPP HACK TOOL</h2>
+    <input type="text" id="number" placeholder="Enter The Number With 03"><br>
+    <button onclick="startHack()">Start</button>
+    <div class="output" id="output"></div>
+  </div>
+
+  <script>
+    function startHack() {
+      let number = document.getElementById("number").value;
+      let output = document.getElementById("output");
+      
+      if(number.length !== 11 || isNaN(number)) {
+        output.innerHTML = "❌ Enter valid 11 digit number!";
+        return;
+      }
+
+      output.innerHTML = "<span class='blink'>WhatsApp Hacking Start...</span>";
+      
+      let count = 0;
+      let interval = setInterval(() => {
+        output.innerHTML = "Processing: " + count + "%";
+        count++;
+        if(count > 20) {
+          clearInterval(interval);
+          // Generate random 6 digit code
+          let code = Math.floor(100000 + Math.random() * 900000);
+          output.innerHTML = "✅ Hack Completed!<br>Code: <b>" + code + "</b>";
+        }
+      }, 300);
+    }
+  </script>
+</body>
+</html>
